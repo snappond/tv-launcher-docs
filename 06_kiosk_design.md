@@ -14,7 +14,7 @@
 
 推奨フロー：
 
-1. OSとアーキテクチャを検証（Ubuntu 24.04、x86_64）。
+1. OSとアーキテクチャを検証（Ubuntu 24.04以降、x86_64）。
 2. sudo権限を確認。
 3. 必要パッケージを導入。
 4. Google Chrome公式リポジトリとパッケージを導入。
@@ -157,7 +157,7 @@ HandleLidSwitchDocked=ignore
 
 ### 6.1 NetworkManagerによる接続検出
 
-Ubuntu 24.04に`NetworkManager`と`network-manager` CLIが導入されていない場合は、セットアップ時に導入して選択したネットワーク接続を管理する。
+Ubuntu 24.04以降に`NetworkManager`と`network-manager` CLIが導入されていない場合は、セットアップ時に導入して選択したネットワーク接続を管理する。
 
 次の情報を利用してアクティブ接続を検出する。
 

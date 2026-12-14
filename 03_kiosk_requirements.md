@@ -10,17 +10,17 @@
 ## 1. 概要・対象環境要件
 
 ### 1.1 位置づけ
-x86_64 PC・ノートPC上の Ubuntu Server 24.04 LTS に対して、テレビ視聴専用キオスク環境（自動ログイン、X11/Openbox、公式 Google Chrome 全画面起動＆自動復旧、HDMI映像・音声出力、蓋閉じ運用、スクリーンキーボード、リモコンキーバインド、必要に応じたローカル Docker ランチャー構築）を冪等かつ非破壊でセットアップ・運用するスクリプト群。
+x86_64 PC・ノートPC上の Ubuntu Server 24.04 LTS以降で、テレビ視聴専用キオスク環境（自動ログイン、X11/Openbox、公式 Google Chrome 全画面起動＆自動復旧、HDMI映像・音声出力、蓋閉じ運用、スクリーンキーボード、リモコンキーバインド、必要に応じたローカル Docker ランチャー構築）を冪等かつ非破壊でセットアップ・運用するスクリプト群。
 
 ### 1.2 プラットフォーム・ベース構成要件
 
 | 項目 | 要件 | 採用理由・補足 |
 | :--- | :--- | :--- |
 | **対象ハードウェア** | **x86_64 PC / ノートPC のみ** | ARM64（Raspberry Pi等）は対象外 |
-| **ベースOS** | **Ubuntu Server 24.04 LTS**（X11環境） | 軽量・長期サポート環境をベースにスクリプト構築 |
+| **ベースOS** | **Ubuntu Server 24.04 LTS以降**（X11環境） | 軽量・長期サポート環境をベースにスクリプト構築 |
 | **ディスプレイマネージャ / WM** | **LightDM（自動ログイン）＋ Openbox** | `startx` 単体ではなく LightDM 経由とすることで、`systemd --user`・D-Bus・PipeWire・`xdg-desktop-portal-gtk` を正常起動させ、Chrome上のファイル選択ダイアログとHDMI音声制御を安定動作させる |
 | **ブラウザ** | **Google Chrome 安定版（公式APTパッケージ）** | Widevine DRM 再生互換性を確保するため Chromium ではなく公式版を使用 |
-| **オーディオ基盤** | PipeWire / `pipewire-pulse` / WirePlumber | Ubuntu Server 24.04 標準音声基盤でのHDMI出力制御 |
+| **オーディオ基盤** | PipeWire / `pipewire-pulse` / WirePlumber | Ubuntu Server 24.04以降の標準音声基盤でのHDMI出力制御 |
 
 ---
 

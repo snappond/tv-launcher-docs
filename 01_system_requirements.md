@@ -57,7 +57,7 @@ flowchart TB
         Launcher["tv-carousel-launcher\n(Docker / Go + SQLite + Vanilla Web)"]
     end
 
-    subgraph KioskHost["キオスク端末（x86_64 PC / Ubuntu Server 24.04 LTS）"]
+    subgraph KioskHost["キオスク端末（x86_64 PC / Ubuntu Server 24.04 LTS以降）"]
         Setup["tv-kiosk-setup\n(Xorg + LightDM + Openbox + Chrome + Onboard + xbindkeys)"]
         TV["テレビ / 外部ディスプレイ (HDMI)"]
         Remote["エアマウス / リモコン (HID)"]
@@ -76,7 +76,7 @@ flowchart TB
    * Go（標準ライブラリ中心＋Pure Go SQLite）と Vanilla HTML/CSS/JS で構成し、LAN内の複数クライアントから同一URLを参照・共有できる。
    * 公開リリースは GitHub Container Registry（`ghcr.io/snappond/tv-carousel-launcher`）で配布し、利用側はバージョンタグを指定して取得する。
 2. **リポジトリ②：`tv-kiosk-setup`**（詳細：[03_kiosk_requirements.md](./03_kiosk_requirements.md)）
-   * Ubuntu Server 24.04 LTS（X11）ホスト環境を構築・制御するスクリプト群。
+   * Ubuntu Server 24.04 LTS以降（X11）ホスト環境を構築・制御するスクリプト群。
    * Docker導入、LightDM自動ログイン、ディスプレイ未接続維持・HDMI出力制御、ノートPC蓋閉じサスペンド抑止、Openbox起動、Google Chrome全画面＋自動復旧ループ、スクリーンキーボード（`Onboard`）トグル、リモコンキー割り当て（`remotes/` 分離）を担う。
 
 ---
@@ -110,7 +110,7 @@ flowchart TB
 | 項目 | 要件 | 備考 |
 | :--- | :--- | :--- |
 | **対象アーキテクチャ** | **x86_64 PC / ノートPC のみ** | Raspberry Pi 等の ARM64 環境は対象外（公式 Chrome 安定版・Widevine 動作前提のため） |
-| **ホストOS** | **Ubuntu Server 24.04 LTS**（X11環境） | 最小構成をベースにスクリプトで環境構築 |
+| **ホストOS** | **Ubuntu Server 24.04 LTS以降**（X11環境） | 最小構成をベースにスクリプトで環境構築 |
 | **ブラウザ** | **Google Chrome 安定版（公式パッケージ）** | Widevine DRM 再生互換性確保のため Chromium ではなく公式版を使用 |
 | **コンテナ基盤** | **Docker Engine + Docker Compose Plugin** | サーバー稼働端末（単独／1台ホスト／専用サーバー）で必須 |
 | **入力デバイス** | USB / Bluetooth HID エアマウス・リモコン | ポインタ移動・クリック・長押し、およびHIDキーイベント送出に対応 |
@@ -138,7 +138,7 @@ flowchart TB
 以下の事項は本システムのスコープ外（非採用）とする。
 
 1. **Docker単体でのキオスク完結**：OS自動ログイン、X11/Openboxセッション、HDMI出力制御、入力デバイス制御、ウィンドウ最前面制御はホストOS側（`tv-kiosk-setup`）で担い、Dockerコンテナ単体での無理な完結は行わない。
-2. **カスタムOS（ISO）の作成・配布**：独自UbuntuベースISOのビルド・再配布は行わず、標準Ubuntu Server 24.04 LTS＋セットアップスクリプト＋Docker構成で提供する。
+2. **カスタムOS（ISO）の作成・配布**：独自UbuntuベースISOのビルド・再配布は行わず、標準Ubuntu Server 24.04 LTS以降＋セットアップスクリプト＋Docker構成で提供する。
 3. **ARM64（Raspberry Pi 等）のサポート**：対象ハードウェアは x86_64 PC / ノートPC のみに限定する。
 4. **プロファイル／グループ／端末別スコープ管理**：全体・グループ・端末ごとの設定分離・切替・継承機能は採用しない（1サーバー＝1アプリ一覧）。
 5. **管理画面・APIへの認証機能**：家庭内LAN利用前提のためパスワード・認証トークン機能は設けない。
@@ -156,7 +156,7 @@ flowchart TB
 3. **共通Web管理画面＆API**：手動登録・編集・削除・有効/無効切替・並び順更新、標準プリセット（11件）からの登録、URL完全一致重複判定・ランチャー側新規ID採番。
 4. **CSV・バックアップ**：`localhost` を含む全アクセス元でのCSV一括登録・UTF-8 BOMテンプレートダウンロード、バージョン付きバックアップJSONダウンロード。
 5. **アイコン管理**：`favicon` 自動取得＆サーバーキャッシュ、フォールバックデフォルトアイコン配信、カスタムアイコン（外部URL指定／画像ファイルアップロード）。
-6. **ホストキオスク環境（`tv-kiosk-setup`）**：Ubuntu Server 24.04 LTS 上での Docker導入・LightDM/Openbox・Google Chrome全画面＋自動復旧ループ、ヘッドレス稼働維持、蓋閉じサスペンド抑止、HDMIプライマリ出力・音声シンク設定、`ufw` 案内、`setup.sh` 非破壊再実行。
+6. **ホストキオスク環境（`tv-kiosk-setup`）**：Ubuntu Server 24.04 LTS以降での Docker導入・LightDM/Openbox・Google Chrome全画面＋自動復旧ループ、ヘッドレス稼働維持、蓋閉じサスペンド抑止、HDMIプライマリ出力・音声シンク設定、`ufw` 案内、`setup.sh` 非破壊再実行。
 7. **入力・OSK・OSS基盤**：`Onboard` トグル制御（最前面・フォーカス非奪取）、`remotes/` プロファイル分離＆`README.md`、MITライセンス整備。
 
 ### 8.2 Phase 2（将来拡張・初期実装対象外）
