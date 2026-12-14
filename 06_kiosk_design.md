@@ -40,7 +40,7 @@
 ```bash
 LAUNCHER_MODE=local
 LAUNCHER_URL=http://localhost:8080
-LAUNCHER_IMAGE=ghcr.io/snappond/tv-carousel-launcher:v0.0.3
+LAUNCHER_IMAGE=ghcr.io/snappond/tv-carousel-launcher:v0.0.4
 PRIMARY_OUTPUT=HDMI-1
 DISABLE_INTERNAL_DISPLAY=false
 INTERNAL_OUTPUT=eDP-1
