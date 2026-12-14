@@ -399,7 +399,7 @@ faviconキャッシュの再取得可能な内容はバックアップ必須対�
 ```yaml
 services:
   launcher:
-    image: ghcr.io/snappond/tv-carousel-launcher:v0.0.1
+    image: ghcr.io/snappond/tv-carousel-launcher:v0.0.2
     pull_policy: always
     ports:
       - "8080:8080"
@@ -424,5 +424,5 @@ volumes:
 
 DockerイメージはCGO無効、`distroless`または`alpine`、静的Web資産埋め込みを原則とする。
 
-`v*`タグのpushを契機にGitHub Actionsが `linux/amd64` イメージをGHCRへ公開する。初期利用タグは `v0.0.1` とし、ホスト側ではソースビルドを行わず、公開済みイメージをpullして実行する。
+`v*`タグのpushを契機にGitHub Actionsが `linux/amd64` イメージをGHCRへ公開する。初期リリースは `v0.0.1`、クリック処理を修正した現行タグは `v0.0.2`。ホスト側ではソースビルドを行わず、公開済みイメージをpullして実行する。
 
