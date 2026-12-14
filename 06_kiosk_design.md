@@ -40,7 +40,7 @@
 ```bash
 LAUNCHER_MODE=local
 LAUNCHER_URL=http://localhost:8080
-LAUNCHER_REPO_DIR=/opt/tv-carousel-launcher
+LAUNCHER_IMAGE=ghcr.io/snappond/tv-carousel-launcher:v0.0.1
 PRIMARY_OUTPUT=HDMI-1
 DISABLE_INTERNAL_DISPLAY=false
 INTERNAL_OUTPUT=eDP-1
@@ -253,8 +253,8 @@ DHCPへ戻す場合も変更前の接続プロファイルをバックアップ�
 1. Docker EngineとCompose Pluginが未導入なら導入。
 2. 対象ユーザーを`docker`グループへ追加。
 3. Dockerサービスを有効化・起動。
-4. ランチャーリポジトリを `LAUNCHER_REPO_DIR`へ配置。
-5. `docker compose up -d`で起動。
+4. 公開済みの `LAUNCHER_IMAGE` をpullする。
+5. 同梱Compose設定でコンテナを起動する。
 6. `/healthz`が応答するまで待機。
 
 ### 7.2 リモートモード

@@ -19,7 +19,7 @@
 
 | リポジトリ | 主責務 | 実行境界 |
 | :--- | :--- | :--- |
-| `tv-carousel-launcher` | アプリ一覧・API・管理画面・カルーセル・永続化・アイコン管理 | Dockerコンテナ |
+| `tv-carousel-launcher` | アプリ一覧・API・管理画面・カルーセル・永続化・アイコン管理・GHCRリリース | GHCR公開イメージをDockerコンテナで実行 |
 | `tv-kiosk-setup` | OS/セッション・Chrome・ディスプレイ・音声・リモコン・Docker起動補助 | Ubuntuホスト |
 
 共通原則は以下のとおり。
@@ -66,6 +66,8 @@ flowchart LR
 | 専用サーバー | NASまたはDockerサーバー | サーバーIPまたはホスト名 |
 
 ホスト停止時のフェイルオーバーは実装しない。
+
+ランチャーイメージは `ghcr.io/snappond/tv-carousel-launcher` から配布する。初期リリース `v0.0.1` をComposeで明示的に指定し、ホスト側でソースコードを取得・ビルドせずに起動できるようにする。
 
 ---
 

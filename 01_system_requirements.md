@@ -74,6 +74,7 @@ flowchart TB
 1. **リポジトリ①：`tv-carousel-launcher`**（詳細：[02_launcher_requirements.md](./02_launcher_requirements.md)）
    * Dockerコンテナで動作する軽量Webランチャー＆管理画面本体。
    * Go（標準ライブラリ中心＋Pure Go SQLite）と Vanilla HTML/CSS/JS で構成し、LAN内の複数クライアントから同一URLを参照・共有できる。
+   * 公開リリースは GitHub Container Registry（`ghcr.io/snappond/tv-carousel-launcher`）で配布し、利用側はバージョンタグを指定して取得する。
 2. **リポジトリ②：`tv-kiosk-setup`**（詳細：[03_kiosk_requirements.md](./03_kiosk_requirements.md)）
    * Ubuntu Server 24.04 LTS（X11）ホスト環境を構築・制御するスクリプト群。
    * Docker導入、LightDM自動ログイン、ディスプレイ未接続維持・HDMI出力制御、ノートPC蓋閉じサスペンド抑止、Openbox起動、Google Chrome全画面＋自動復旧ループ、スクリーンキーボード（`Onboard`）トグル、リモコンキー割り当て（`remotes/` 分離）を担う。
