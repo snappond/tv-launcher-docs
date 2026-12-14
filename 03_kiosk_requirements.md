@@ -68,7 +68,7 @@ x86_64 PC・ノートPC上の Ubuntu Server 24.04 LTS に対して、テレビ�
 ### 2.4 起動待機＆自動復旧ループ（`kiosk_loop.sh`）
 * **FR-K-11（接続先疎通待機）**：`config.env` の `LAUNCHER_URL`（`/healthz` またはベースURL）に対しHTTP疎通が確認できるまで待機してから Google Chrome を起動すること（ローカルDocker起動待ち・LAN内ホスト起動待ち対応）。
 * **FR-K-12（クラッシュ復元バブル抑止）**：前回の異常終了時に「ページを復元しますか？」等のバブルが表示されて操作を妨げないよう、起動前にフラグ補正および `--disable-session-crashed-bubble` 等を適用すること（ログインCookieは変更しない）。
-* **FR-K-13（自動復旧ループ）**：全タブが閉じられてChromeプロセスが終了した場合や異常終了した場合でも、数秒後に再度疎通確認から自動起動し、全画面ランチャーへ自動復旧すること。
+* **FR-K-13（自動復旧ループ）**：Chromeの全ウィンドウが閉じられてプロセスが終了した場合や異常終了した場合でも、数秒後に再度疎通確認から自動起動し、全画面ランチャーへ自動復旧すること。Chromeはバックグラウンドアプリによって終了を妨げられない起動設定とする。
 
 ### 2.5 スクリーンキーボード要件（`toggle_osk.sh`）
 * **FR-K-14（オンデマンド起動／終了トグル）**：常駐によるメモリ消費を避けるため、リモコンボタン押下ごとにスクリーンキーボードを起動（未起動時）または終了（起動中時・メモリ解放）でトグルする方式を採用すること。第一候補は **`Onboard`**（代替候補として軽量な `matchbox-keyboard` も検討可）。
@@ -83,7 +83,7 @@ x86_64 PC・ノートPC上の Ubuntu Server 24.04 LTS に対して、テレビ�
 | :--- | :--- | :--- | :--- |
 | **必須** | `ACTION_LAUNCHER_HOME` | `Ctrl+1` 送出 | 1タブ目（ランチャー）へ復帰 |
 | **必須** | `ACTION_TAB_NEXT` | `Ctrl+Tab` 送出 | ランチャー⇔視聴タブ切替 |
-| **必須** | `ACTION_TAB_CLOSE` | `Ctrl+W` 送出 | 視聴タブを閉じる（ランチャー側は `beforeunload` で誤閉じ抑止） |
+| **必須** | `ACTION_TAB_CLOSE` | `Ctrl+W` 送出 | 視聴タブを閉じる。最後のウィンドウが閉じられた場合は自動復旧ループがランチャーを再起動 |
 | **必須** | `ACTION_FULLSCREEN` | `F11` 送出 | 全画面表示切替 |
 | **必須** | `ACTION_TOGGLE_OSK` | `toggle_osk.sh` 実行 | スクリーンキーボード表示／非表示トグル |
 | **任意** | `ACTION_BROWSER_BACK` | `Alt+Left` 送出 | 視聴サイト内での戻る操作 |
@@ -104,7 +104,7 @@ x86_64 PC・ノートPC上の Ubuntu Server 24.04 LTS に対して、テレビ�
 | :--- | :--- | :--- |
 | `LAUNCHER_MODE` | `local` / `remote` | ランチャー配置モード |
 | `LAUNCHER_URL` | `http://localhost:8080` | 固定接続先URL（1端末1接続先） |
-| `LAUNCHER_IMAGE` | `ghcr.io/snappond/tv-carousel-launcher:v0.0.2` | ローカルモードで使用する公開コンテナイメージ |
+| `LAUNCHER_IMAGE` | `ghcr.io/snappond/tv-carousel-launcher:v0.0.3` | ローカルモードで使用する公開コンテナイメージ |
 | `PRIMARY_OUTPUT` | `HDMI-1` | `xrandr` プライマリ出力ポート |
 | `DISABLE_INTERNAL_DISPLAY` | `true` / `false` | ノートPC内蔵画面無効化フラグ |
 | `INTERNAL_OUTPUT` | `eDP-1` | 内蔵画面ポート名 |

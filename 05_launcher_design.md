@@ -388,9 +388,9 @@ faviconキャッシュの再取得可能な内容はバックアップ必須対�
 
 固定タブは `window.open(url, "tv_player")` を使用する。
 
-### 9.3 誤閉じ抑止
+### 9.3 離脱確認
 
-ランチャー画面で `beforeunload` を設定し、ブラウザの標準確認を利用する。視聴タブからランチャーへ戻る場合の別タブ挙動はユーザー操作に委ねる。
+`beforeunload` は設定しない。これにより、再読み込みや管理画面への遷移を確認ダイアログで妨げない。キオスク端末ではChrome終了時の復旧をホスト側の `kiosk_loop.sh` が担う。
 
 ---
 
@@ -399,7 +399,7 @@ faviconキャッシュの再取得可能な内容はバックアップ必須対�
 ```yaml
 services:
   launcher:
-    image: ghcr.io/snappond/tv-carousel-launcher:v0.0.2
+    image: ghcr.io/snappond/tv-carousel-launcher:v0.0.3
     pull_policy: always
     ports:
       - "8080:8080"
@@ -424,5 +424,5 @@ volumes:
 
 DockerイメージはCGO無効、`distroless`または`alpine`、静的Web資産埋め込みを原則とする。
 
-`v*`タグのpushを契機にGitHub Actionsが `linux/amd64` イメージをGHCRへ公開する。初期リリースは `v0.0.1`、クリック処理を修正した現行タグは `v0.0.2`。ホスト側ではソースビルドを行わず、公開済みイメージをpullして実行する。
+`v*`タグのpushを契機にGitHub Actionsが `linux/amd64` イメージをGHCRへ公開する。初期リリースは `v0.0.1`、クリック処理を修正した `v0.0.2`、離脱確認を廃止した現行タグは `v0.0.3`。ホスト側ではソースビルドを行わず、公開済みイメージをpullして実行する。
 

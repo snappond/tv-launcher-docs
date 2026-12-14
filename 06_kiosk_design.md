@@ -40,7 +40,7 @@
 ```bash
 LAUNCHER_MODE=local
 LAUNCHER_URL=http://localhost:8080
-LAUNCHER_IMAGE=ghcr.io/snappond/tv-carousel-launcher:v0.0.2
+LAUNCHER_IMAGE=ghcr.io/snappond/tv-carousel-launcher:v0.0.3
 PRIMARY_OUTPUT=HDMI-1
 DISABLE_INTERNAL_DISPLAY=false
 INTERNAL_OUTPUT=eDP-1
@@ -271,6 +271,7 @@ DHCPへ戻す場合も変更前の接続プロファイルをバックアップ�
 google-chrome-stable \
   --start-fullscreen \
   --disable-session-crashed-bubble \
+  --disable-background-mode \
   --password-store=basic \
   --user-data-dir="$CHROME_USER_DATA_DIR" \
   "$LAUNCHER_URL"
@@ -280,7 +281,7 @@ google-chrome-stable \
 
 ### 8.2 プロセス監視
 
-`kiosk_loop.sh` は無限ループでChromeを監視する。
+`kiosk_loop.sh` は無限ループでChromeを監視する。最後のウィンドウを閉じたときにChromeのバックグラウンド実行が残らないよう `--disable-background-mode` を指定する。
 
 疑似処理：
 
