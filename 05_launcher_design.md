@@ -383,6 +383,7 @@ faviconキャッシュの再取得可能な内容はバックアップ必須対�
 - `keydown`の `repeat` を無視。
 - contextmenuを抑止。
 - ポインタ移動中は対象タイルへフォーカスを移動。
+- フォーカス対象が表示領域の端に近い場合はカルーセルだけをスクロールし、拡大タイルを見切れさせない。
 - 並び替え確定時は再取得ではなく `reorder` APIへ全IDを送信。
 - Escapeまたはキャンセル時はフロントエンドの開始前配列へ戻す。
 
@@ -399,7 +400,7 @@ faviconキャッシュの再取得可能な内容はバックアップ必須対�
 ```yaml
 services:
   launcher:
-    image: ghcr.io/snappond/tv-carousel-launcher:v0.0.4
+    image: ghcr.io/snappond/tv-carousel-launcher:v0.0.5
     pull_policy: always
     ports:
       - "8080:8080"

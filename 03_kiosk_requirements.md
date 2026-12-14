@@ -104,7 +104,7 @@ x86_64 PC・ノートPC上の Ubuntu Server 24.04 LTS に対して、テレビ�
 | :--- | :--- | :--- |
 | `LAUNCHER_MODE` | `local` / `remote` | ランチャー配置モード |
 | `LAUNCHER_URL` | `http://localhost:8080` | 固定接続先URL（1端末1接続先） |
-| `LAUNCHER_IMAGE` | `ghcr.io/snappond/tv-carousel-launcher:v0.0.4` | ローカルモードで使用する公開コンテナイメージ |
+| `LAUNCHER_IMAGE` | `ghcr.io/snappond/tv-carousel-launcher:v0.0.5` | ローカルモードで使用する公開コンテナイメージ |
 | `PRIMARY_OUTPUT` | `HDMI-1` | `xrandr` プライマリ出力ポート |
 | `DISABLE_INTERNAL_DISPLAY` | `true` / `false` | ノートPC内蔵画面無効化フラグ |
 | `INTERNAL_OUTPUT` | `eDP-1` | 内蔵画面ポート名 |
